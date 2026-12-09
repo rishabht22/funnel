@@ -8,7 +8,7 @@
 
 ## Storage
 
-- Keep your home directory at or below 200 GB. Store large datasets on the lab NAS and use your assigned NAS directory for large project files such as checkpoints and raw rollouts.
+- Keep your home directory at or below 200 GB. Store large datasets on the lab NAS and use your assigned NAS directory for large project files such as checkpoints and raw rollouts. Check usage with `ncdu`. A `~/nas` symlink to your NAS overflow folder makes this easy.
 
 ## GPU sharing and etiquette
 

@@ -216,3 +216,38 @@ Every decision Rishabh makes goes here, **immediately**, no matter which tool he
 - Decision: Pull GitHub `main`, resolve merge conflicts, and preserve the local changes. Push only if needed to finish the sync.
 - Consequences: This authorizes the Git operations needed for this sync. D-006 still applies to other work.
 - Affects: `main`, `docs/STATUS.md`, D-006
+
+### D-023 — The CC server spike may use ICON Lab GPUs under the lab rules
+- Date: 2026-12-09
+- Status: Superseded by D-024
+- Decided by: Rishabh (via Claude Code)
+- Context: Claude Code will run its half of the simulator spike (T-001) and the PPO feasibility check in the ICON Lab checkout. D-018 covers spike GPU use in that workspace. Rishabh restated the lab's server rules for this session.
+- Decision: The Claude Code server session may run directly on ICON Lab GPUs (no scheduler). It follows the lab guide summarized in `docs/iconlab.md`:
+  - check `nvtop` or `nvidia-smi` first and use only idle GPUs
+  - export `CUDA_VISIBLE_DEVICES` and `XLA_PYTHON_CLIENT_PREALLOCATE=false` before importing GPU libraries
+  - use **one GPU at a time** (more than one needs advance notice in the lab's server channel, which only Rishabh can post)
+  - close its own background processes and terminal multiplexer sessions when done
+  - keep large files on the NAS overflow folder (via a `~/nas` symlink if present) and the home directory under 200 GB
+  - no Docker, no system-wide or shared-dependency changes, and no software installs that need the lab administrator
+  - the caps in `docs/prompts/cc-spike-1.md` apply
+- Consequences: GPU items in the CC spike can be measured instead of marked "not measured". Hostnames, usernames, contacts and channel names stay out of the repo (D-013).
+- Affects: T-001, T-003, D-009, D-013, D-018, `docs/prompts/cc-spike-1.md`
+
+### D-024 — No run caps for the CC server spike; at most 2 idle GPUs
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Claude Code)
+- Context: Supersedes D-023. The draft server prompt capped the session at 30 minutes per run, 3 GPU-hours and about 5 hours of wall clock, with one GPU at a time. Rishabh changed this.
+- Decision: The Claude Code server session has **no wall-clock or GPU-hour caps**. Its only GPU limits:
+  - it uses **at most 2 GPUs at the same time**
+  - it uses a GPU only if nobody else is using it (no other user's process and utilization near 0% in `nvtop` or `nvidia-smi`)
+
+  All other lab rules from D-023 still apply:
+  - export `CUDA_VISIBLE_DEVICES` and `XLA_PYTHON_CLIENT_PREALLOCATE=false` before importing GPU libraries
+  - clean up its own processes and terminal sessions
+  - keep large files on the NAS and the home directory under 200 GB
+  - no Docker, no system-wide changes, and no installs that need the lab administrator
+
+  The lab guide asks for a notice in the server channel when someone uses several GPUs; Rishabh posts it.
+- Consequences: Runs end on their own completion criteria in `docs/prompts/cc-spike-1.md`, not on time caps. The session still reports GPU-hours used. Hostnames, usernames, contacts and channel names stay out of the repo (D-013).
+- Affects: T-001, T-003, D-018, D-023, `docs/prompts/cc-spike-1.md`, `docs/prompts/cc-spike-2-goal.md`
