@@ -1,0 +1,17 @@
+# large artifacts (never commit)
+checkpoints/
+results/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.npz
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+# scratch
+scratch/
+.DS_Store
