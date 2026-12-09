@@ -162,3 +162,39 @@ Every decision Rishabh makes goes here, **immediately**, no matter which tool he
 - Decision: Authorize one local commit of the setup changes with the message `Add project skeleton and sealed test guard`.
 - Consequences: AGENTS.md Rule 5 and D-006 continue to apply to all other git writes.
 - Affects: T-009, T-006, D-006
+
+### D-017 — One-time push of the project setup commit
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Rishabh requested a push after the setup commit authorized in D-016.
+- Decision: Push the existing setup commit `a95a74a` to `origin/main`.
+- Consequences: The authorization covers that push. AGENTS.md Rule 5 and D-006 govern other git writes.
+- Affects: T-009, T-006, D-006, D-016
+
+### D-018 — CPU and GPU use for the simulator spike
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The current FUNNEL workspace is on ICON Lab hardware and the simulator goal requires bounded training runs.
+- Decision: Use the available CPUs or GPUs in the current workspace when needed for the simulator spike and PPO groundwork.
+- Consequences: The goal's review gate, run caps, and registry requirements still apply. Follow lab GPU-sharing rules. Rishabh still submits any cluster jobs.
+- Affects: T-001, T-003, D-009
+
+### D-019 — Proceed with the spike during Setup 1 review
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The Setup 1 files are committed and the tests pass. T-009 and T-006 are still awaiting recorded review.
+- Decision: Proceed with T-001 and the T-003 groundwork while Setup 1 remains in review. This overrides the prerequisite in the spike objective and the review-gate clause of D-018 for this work.
+- Consequences: The pending review stays on the task board. Existing rules on task integrity, sealed policies, registered runs, run limits, and cluster submissions still apply.
+- Affects: T-001, T-003, T-009, T-006, D-018
+
+### D-020 — Commit milestones and push once at the end
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Rishabh requested commits at major checkpoints in the simulator spike and PPO groundwork.
+- Decision: Commit verified milestones of T-001 and T-003 on the current branch. Push these commits once, at the end of the work or before the active usage limit ends the session.
+- Consequences: This exception applies to the current spike and training groundwork. Keep unrelated changes out of milestone commits. The remaining git rules in D-006 still apply.
+- Affects: T-001, T-003, D-006

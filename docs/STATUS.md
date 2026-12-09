@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 2026-12-09 by Codex (T-009 and T-006 ready for review)
+**Last updated:** 2026-12-09 by Codex (CX spike and PPO groundwork started)
 **Phase:** Week 1 — Setup and minimal viable experiment (MVE)
 **Next gate:** G1 on 2026-12-15 (is there a paper?) — see `docs/PLAN.md` §11
 **Days to abstract deadline (Jan 14):** 36 · **Days to paper deadline (Jan 22):** 44
@@ -9,6 +9,8 @@
 - Repo layout and collaboration files are in place (T-000 done).
 - The Python package skeleton and pinned development environment are ready for review (T-009, D-015).
 - The T1 split template and final-evaluation guard are ready for review (T-006). The test set is sealed (D-008).
+- Rishabh authorized CPU and GPU use in the current workspace for the simulator spike and PPO groundwork (D-018).
+- The CX half of the simulator spike and PPO groundwork are in progress while Setup 1 remains in review (D-019).
 - Simulator not chosen yet (D-007 pending: ManiSkill3 vs robosuite/MuJoCo spike).
 
 ## In review
@@ -26,6 +28,7 @@
 
 ## Open questions for Rishabh
 - The ICON Lab guide describes GPU sharing. Which scheduler and Python version should FUNNEL use on the server, and is there a per-user GPU limit?
+- Should the registry keep a new row for each status change beyond this spike?
 - Author list and lab sign-off for using ICON Lab GPUs (must be final by Jan 14).
 
 ## Blockers
