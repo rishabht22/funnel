@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Estimated GPU-hours per seed: 0 in CPU mode. TODO: fill for GPU mode from measured GPU throughput.
+# Estimated GPU-hours per seed: 0 in CPU mode, 0.559 for one L40S with 256 ManiSkill environments.
+# Planning estimate from cx-20261209-ppo-maniskill-002: 8,000,000 / 3,977.97 / 3,600 = 0.559.
 # Expected outputs: $FUNNEL_RESULTS_ROOT/<run_id>/ and $FUNNEL_CHECKPOINT_ROOT/<run_id>/.
 # Config: configs/policies/ppo_t1.yaml.
 # TODO(Rishabh): ICON Lab scheduler, partition, account, and Python environment details.

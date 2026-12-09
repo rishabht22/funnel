@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Estimated GPU-hours: TODO: fill from measured GPU PPO throughput. The PPO run is capped at 14 min.
+# Estimated GPU-hours for the capped sequence: 0.230 on one L40S.
+# Planning estimate from cx-20261209-ppo-maniskill-002 and cx-20261209-random-maniskill-002.
+# (3,224,320 / 3,977.97 + 18.82) / 3,600 = 0.230 GPU-hours.
 # Expected outputs: $FUNNEL_RESULTS_ROOT/<run_id>/ and $FUNNEL_CHECKPOINT_ROOT/<run_id>/.
 # Config: configs/policies/ppo_t1.yaml and the full-episode random benchmark arguments below.
 # TODO(Rishabh): ICON Lab scheduler, partition, account, and Python environment details.
