@@ -117,3 +117,48 @@ Every decision Rishabh makes goes here, **immediately**, no matter which tool he
 - Decision: One-time exception for the initial commit only. Claude Code commits the current tree to `main` and pushes it to `origin`, with a plain message and no trailers. Rule 5 and D-006 still apply to all later work.
 - Consequences: The first commit on `main` is made by Claude Code on Rishabh's instruction.
 - Affects: AGENTS.md Rule 5, D-006
+
+### D-012 — ICON Lab guide supplied for setup
+- Date: 2026-12-09
+- Status: Superseded by D-014
+- Decided by: Rishabh (via Codex)
+- Context: T-009 and T-006 needed ICON Lab guidance before choosing a dependency approach.
+- Decision: Use the supplied ICON Lab guide for lab-specific constraints. Follow the guide if it conflicts with the generic project plan. Run this setup locally.
+- Consequences: Publishing any of the guide in the public repo requires separate approval.
+- Affects: T-009, T-006, future lab setup
+
+### D-013 — Publish a redacted ICON Lab setup summary
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The ICON Lab guide was supplied privately and the FUNNEL repo is public.
+- Decision: Save a short summary in `docs/iconlab.md` covering environment setup, storage, GPU sharing, and lab etiquette. Omit hostnames, IP addresses, usernames, contacts, channel names, and internal paths.
+- Consequences: The full guide stays private. The summary provides the lab constraints relevant to future runs.
+- Affects: `docs/iconlab.md`, T-009, future lab setup
+
+### D-014 — Use the ICON Lab checkout for this setup
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The current FUNNEL checkout is on the ICON Lab server. The original session instructions barred use of lab machines.
+- Decision: Supersedes D-012. Work only in the existing ICON Lab checkout for T-009 and T-006. Follow the lab guide where it conflicts with the generic project plan.
+- Consequences: Repo setup and lightweight checks use the approved workspace. Cluster jobs, GPU use, and shared system changes remain outside this session. D-013 governs publication of the lab guide.
+- Affects: T-009, T-006
+
+### D-015 — Use pip and venv for the Python setup
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The ICON Lab checkout has the supplied Python tooling, and the simulator spike will need separate environments.
+- Decision: Use `pip` and `venv` with a repo-local `.venv` and tracked dependency pins. Install the approved lightweight packages in that environment.
+- Consequences: FUNNEL can be installed in editable mode without changing shared software. The simulator spike will use separate environments.
+- Affects: T-009, `pyproject.toml`, `.gitignore`, development dependency pins
+
+### D-016 — One-time local commit for the project setup
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: T-009 and T-006 are ready for review. Rishabh asked for a commit using the suggested message.
+- Decision: Authorize one local commit of the setup changes with the message `Add project skeleton and sealed test guard`.
+- Consequences: AGENTS.md Rule 5 and D-006 continue to apply to all other git writes.
+- Affects: T-009, T-006, D-006

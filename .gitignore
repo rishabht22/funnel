@@ -11,6 +11,7 @@ wandb/
 __pycache__/
 *.pyc
 .venv/
+.venv*/
 *.egg-info/
 # scratch
 scratch/
