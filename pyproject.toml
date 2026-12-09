@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funnel"
+version = "0.0.0"
+description = "Transferable environment design for populations of frozen robot policies"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+maniskill = [
+    "gymnasium>=1.1,<2",
+    "mani-skill==3.0.1",
+    "sapien==3.0.3",
+    "torch>=2.5,<3",
+]
+robosuite = ["gymnasium>=1.1,<2", "mujoco==3.3.7", "robosuite==1.5.2", "torch>=2.5,<3"]
+
+[tool.setuptools.packages.find]
+include = ["funnel", "funnel.*"]
+namespaces = false
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -117,3 +117,102 @@ Every decision Rishabh makes goes here, **immediately**, no matter which tool he
 - Decision: One-time exception for the initial commit only. Claude Code commits the current tree to `main` and pushes it to `origin`, with a plain message and no trailers. Rule 5 and D-006 still apply to all later work.
 - Consequences: The first commit on `main` is made by Claude Code on Rishabh's instruction.
 - Affects: AGENTS.md Rule 5, D-006
+
+### D-012 — ICON Lab guide supplied for setup
+- Date: 2026-12-09
+- Status: Superseded by D-014
+- Decided by: Rishabh (via Codex)
+- Context: T-009 and T-006 needed ICON Lab guidance before choosing a dependency approach.
+- Decision: Use the supplied ICON Lab guide for lab-specific constraints. Follow the guide if it conflicts with the generic project plan. Run this setup locally.
+- Consequences: Publishing any of the guide in the public repo requires separate approval.
+- Affects: T-009, T-006, future lab setup
+
+### D-013 — Publish a redacted ICON Lab setup summary
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The ICON Lab guide was supplied privately and the FUNNEL repo is public.
+- Decision: Save a short summary in `docs/iconlab.md` covering environment setup, storage, GPU sharing, and lab etiquette. Omit hostnames, IP addresses, usernames, contacts, channel names, and internal paths.
+- Consequences: The full guide stays private. The summary provides the lab constraints relevant to future runs.
+- Affects: `docs/iconlab.md`, T-009, future lab setup
+
+### D-014 — Use the ICON Lab checkout for this setup
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The current FUNNEL checkout is on the ICON Lab server. The original session instructions barred use of lab machines.
+- Decision: Supersedes D-012. Work only in the existing ICON Lab checkout for T-009 and T-006. Follow the lab guide where it conflicts with the generic project plan.
+- Consequences: Repo setup and lightweight checks use the approved workspace. Cluster jobs, GPU use, and shared system changes remain outside this session. D-013 governs publication of the lab guide.
+- Affects: T-009, T-006
+
+### D-015 — Use pip and venv for the Python setup
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The ICON Lab checkout has the supplied Python tooling, and the simulator spike will need separate environments.
+- Decision: Use `pip` and `venv` with a repo-local `.venv` and tracked dependency pins. Install the approved lightweight packages in that environment.
+- Consequences: FUNNEL can be installed in editable mode without changing shared software. The simulator spike will use separate environments.
+- Affects: T-009, `pyproject.toml`, `.gitignore`, development dependency pins
+
+### D-016 — One-time local commit for the project setup
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: T-009 and T-006 are ready for review. Rishabh asked for a commit using the suggested message.
+- Decision: Authorize one local commit of the setup changes with the message `Add project skeleton and sealed test guard`.
+- Consequences: AGENTS.md Rule 5 and D-006 continue to apply to all other git writes.
+- Affects: T-009, T-006, D-006
+
+### D-017 — One-time push of the project setup commit
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Rishabh requested a push after the setup commit authorized in D-016.
+- Decision: Push the existing setup commit `a95a74a` to `origin/main`.
+- Consequences: The authorization covers that push. AGENTS.md Rule 5 and D-006 govern other git writes.
+- Affects: T-009, T-006, D-006, D-016
+
+### D-018 — CPU and GPU use for the simulator spike
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The current FUNNEL workspace is on ICON Lab hardware and the simulator goal requires bounded training runs.
+- Decision: Use the available CPUs or GPUs in the current workspace when needed for the simulator spike and PPO groundwork.
+- Consequences: The goal's review gate, run caps, and registry requirements still apply. Follow lab GPU-sharing rules. Rishabh still submits any cluster jobs.
+- Affects: T-001, T-003, D-009
+
+### D-019 — Proceed with the spike during Setup 1 review
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: The Setup 1 files are committed and the tests pass. T-009 and T-006 are still awaiting recorded review.
+- Decision: Proceed with T-001 and the T-003 groundwork while Setup 1 remains in review. This overrides the prerequisite in the spike objective and the review-gate clause of D-018 for this work.
+- Consequences: The pending review stays on the task board. Existing rules on task integrity, sealed policies, registered runs, run limits, and cluster submissions still apply.
+- Affects: T-001, T-003, T-009, T-006, D-018
+
+### D-020 — Commit milestones and push once at the end
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Rishabh requested commits at major checkpoints in the simulator spike and PPO groundwork.
+- Decision: Commit verified milestones of T-001 and T-003 on the current branch. Push these commits once, at the end of the work or before the active usage limit ends the session.
+- Consequences: This exception applies to the current spike and training groundwork. Keep unrelated changes out of milestone commits. The remaining git rules in D-006 still apply.
+- Affects: T-001, T-003, D-006
+
+### D-021 — Commit and push the remaining orientation log
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Rishabh requested a commit and push after the simulator spike reached `origin/main`. The earlier orientation log was still local.
+- Decision: Commit the orientation log and this authorization, then push the documentation commit to `origin/main`.
+- Consequences: D-006 governs other git writes.
+- Affects: `docs/log/2026-12-09-cx-repo-orientation.md`, D-006
+
+### D-022 - Pull GitHub main and reconcile local changes
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Local `main` and GitHub `main` have diverged.
+- Decision: Pull GitHub `main`, resolve merge conflicts, and preserve the local changes. Push only if needed to finish the sync.
+- Consequences: This authorizes the Git operations needed for this sync. D-006 still applies to other work.
+- Affects: `main`, `docs/STATUS.md`, D-006

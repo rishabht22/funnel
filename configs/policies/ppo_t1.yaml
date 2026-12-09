@@ -1,0 +1,19 @@
+task:
+  maniskill: PegInsertionSide-v1
+  robosuite: PegInsertionSide
+ppo:
+  total_steps: 8000000
+  num_envs: 8
+  rollout_steps: 64
+  minibatch_size: 256
+  update_epochs: 4
+  hidden_size: 256
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_weight: 0.5
+  entropy_weight: 0.0
+  max_grad_norm: 0.5
+  checkpoint_interval: 65536
+  success_window: 32
