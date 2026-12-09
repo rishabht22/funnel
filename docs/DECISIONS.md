@@ -251,3 +251,54 @@ Every decision Rishabh makes goes here, **immediately**, no matter which tool he
   The lab guide asks for a notice in the server channel when someone uses several GPUs; Rishabh posts it.
 - Consequences: Runs end on their own completion criteria in `docs/prompts/cc-spike-1.md`, not on time caps. The session still reports GPU-hours used. Hostnames, usernames, contacts and channel names stay out of the repo (D-013).
 - Affects: T-001, T-003, D-018, D-023, `docs/prompts/cc-spike-1.md`, `docs/prompts/cc-spike-2-goal.md`
+
+### D-025 — A render context on a GPU counts as using that GPU
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Claude Code)
+- Context: In the CC server session, both of CC's first ManiSkill PPO processes (cc-20261209-ref-ppo-maniskill-001 and cc-20261209-our-ppo-maniskill-001) opened small SAPIEN Vulkan render contexts on a GPU another user was using, besides their own GPUs. SAPIEN's renderer ignores `CUDA_VISIBLE_DEVICES`. Rishabh flagged it and restated that agents run only on idle GPUs that nobody else is using.
+- Decision: Agents run only on idle GPUs that nobody else is using. Any context an agent's process opens on a GPU counts as using that GPU, whether compute ("C") or graphics ("G") in `nvidia-smi`.
+- Consequences:
+  - The two runs above were killed within minutes and marked `killed` (not results).
+  - CC's implementation, not part of Rishabh's decision: for ManiSkill/SAPIEN, state-only runs with rendering off (`render_backend="none"`), Vulkan blocked unless rendering is needed, `CUDA_DEVICE_ORDER=PCI_BUS_ID`, a check of the full `nvidia-smi` process table (C and G rows) after start-up, and a guard that kills the process if it ever appears on another GPU. Proposed for all ManiSkill runs in D-028.
+  - Codex's GPU paths that use `render_backend="gpu"` need the same fix before more lab runs (see the T-001 spot-check review).
+- Affects: D-024, T-001, T-003, `scratch/spike_cc_maniskill/gpu_guard.py`, `funnel/eval/maniskill_backend.py`, `funnel/training/environments.py` (Codex)
+
+### D-026 — Evaluation harness defaults (success mode, action mode, episode counts)
+- Date: 2026-12-09
+- Status: Proposed
+- Decided by: pending Rishabh
+- Context: Review finding 6 (`docs/reviews/2026-12-09-cc-T-001-T-003-T-006-T-009.md`) asked the harness to fix how success is counted and how actions are chosen. T-004 implements both options behind `configs/eval/default.yaml`.
+- Decision (CC recommendation):
+  - **Primary metric: success once** (success at any step of a full-length episode). Success at end is computed from the same rollouts and stored next to it in every `summary.json`, and reported as a secondary metric. Reason: it counts whether the insertion happened, ManiSkill's own PPO baseline reports it (next to success at end), and a fixture should not be credited or blamed for what the policy does after succeeding.
+  - **Actions: mean (deterministic) for Gaussian policies (PPO, SAC); seeded sampled actions for policies that are stochastic by design (Diffusion Policy, with its denoising noise drawn from the paired per-episode streams).** Reason: deterministic evaluation is standard for PPO and SAC and removes action noise from comparisons. Sampling is part of what a diffusion policy is.
+  - 256 paired episodes per (policy, design) during optimization; 1000 fresh-seed episodes at final evaluation (PLAN §10.7). Wilson 95% intervals per (policy, design); 95% paired bootstrap over policies (10,000 resamples) for mean Δ, worst-decile Δ, fraction improved, and negative-transfer rate (worse by more than 5 points).
+  - ManiSkill paired seeds: every design runs in its own backend calls with the same episode ids in the same order, because ManiSkill's start states depend on the batch layout.
+- Consequences: Final numbers use these settings unless a later decision changes them. The action mode is recorded per run.
+- Affects: T-004, T-005, T-022, T-041, `configs/eval/default.yaml`, `funnel/eval/`
+
+### D-027 — Definition of the conflict score κ̂
+- Date: 2026-12-09
+- Status: Proposed
+- Decided by: pending Rishabh
+- Context: PLAN §8 (T3) and §9 define κ as a max over unit directions of the min over policies of g·d. With ‖d‖ ≤ 1 instead of ‖d‖ = 1, κ could never go below 0, so it could not measure how strong a conflict is. The units of the design parameters also change κ's size.
+- Decision (CC recommendation):
+  - κ̂ = max over unit vectors d in a subspace S of min_i g_i·d. S is the subspace SSEO uses (span of V_r), or the row space of G for analysis.
+  - Cases: κ̂ > 0 when 0 is outside the convex hull of the g_i (computed as the minimum-norm point, MGDA). κ̂ < 0 when 0 is inside the hull, as minus the distance from 0 to the hull boundary. κ̂ = 0 when 0 is on the boundary, or when the rows don't span S.
+  - Compute κ̂ in normalized design coordinates (each parameter scaled to [0, 1] over its box). The sign does not depend on this scaling; the size does.
+- Consequences: `funnel/analysis/sensitivity.py` implements this (T-013). Figures and the paper report κ̂ with its subspace and coordinates stated.
+- Affects: T-013, T-020, T3 proof drafts, PLAN §8–9 wording
+
+### D-028 — ManiSkill runs: state-only rendering and explicit per-episode start states
+- Date: 2026-12-09
+- Status: Proposed
+- Decided by: pending Rishabh
+- Context: The CC spike measured two ManiSkill behaviours that matter for paired seeds and for D-025:
+  - SAPIEN opens Vulkan contexts on GPUs outside `CUDA_VISIBLE_DEVICES` unless rendering is off.
+  - Initial poses are drawn from one torch generator per batch, seeded by the batch's first seed (cc-20261209-funnel6-determinism-gpu-maniskill-003 vs -005), so the same episode seed gives a different start state in a different batch layout.
+- Decision (CC recommendation):
+  - All lab ManiSkill training and evaluation runs use `render_backend="none"` and state observations.
+  - T-002's environment sets each episode's initial state explicitly from that episode's seed (per-env generators), so outcomes don't depend on batch layout.
+  - Until then, the harness keeps the layout fixed (D-026).
+- Consequences: Codex updates `make_vec_env` and the training scripts to state-only (T-003). CC builds per-episode start states into the T-002 environment.
+- Affects: T-002, T-003, T-004, `funnel/training/environments.py` (Codex), `funnel/envs/`

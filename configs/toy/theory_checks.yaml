@@ -1,0 +1,57 @@
+# Theory-check runs on the toy system (PLAN §10.8, T-034). Preliminary; not paper numbers.
+# Predictions were written here before the runs. Exploratory probes seen beforehand (d=5, r=2,
+# n=16): with conflict 0 SSEO reached the training worst-decile optimum in one step; with
+# conflict 0.2 kappa_hat was negative and SSEO accepted no step.
+#
+# Measurement: exact success probabilities (funnel.toy.pointmass.exact_success), never the
+# optimizer's own estimates. "Gain" = J(e) - J(e0). "Worst-decile gain" = mean of the worst 10%
+# of per-policy gains. Held-out set: 200 fresh policies per seed. CIs: 95% percentile bootstrap
+# over seeds (10,000 resamples) unless stated.
+common:
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  capture_radius: 1.0
+  box: 1.5
+  cost_budget: 1.0          # ||e - e0|| <= 1
+  action_mode: sampled
+  success_mode: once
+  held_out_policies: 200
+  random_search:            # scratch/spike_cc_toy/random_search.py
+    episodes_per_policy: 256
+    selection: worst_decile # same objective as SSEO's step test (point estimate)
+
+t1:
+  prediction: >-
+    The transfer gap (train minus held-out gain, worst-decile and mean) shrinks as n grows,
+    roughly like n^-1/2: the log-log slope of the mean absolute gap against n is negative and
+    its CI includes -0.5. Held-out worst-decile gain does not decrease with n.
+  toy: {d: 5, r: 2, conflict: 0.0}
+  n: [2, 4, 8, 16, 32]
+  sseo: {max_iterations: 6, budget_episodes: 1000000000}
+  random_search_budget: matched to the SSEO run's episodes_used
+
+t2:
+  prediction: >-
+    At fixed d=8, the episodes SSEO needs to reach half of the best achievable held-out
+    worst-decile gain grow with the planted rank r. SSEO with the subspace needs fewer episodes
+    than SSEO without it when r << d, and about the same at r = d. Random search needs more than
+    SSEO at every r.
+  toy: {d: 8, conflict: 0.0}
+  r: [1, 2, 4, 8]
+  n: 8
+  target_fraction: 0.5
+  sseo: {n_directions: 4, fd_episodes: 128, eval_episodes: 256, trust_radius: 0.2,
+         max_iterations: 150, budget_episodes: 2000000}  # budget binds (set before the T2 run)
+  random_search_budget: 2000000
+  censoring: runs that never reach the target are reported as censored at the budget
+
+t3:
+  prediction: >-
+    kappa_hat at e0 (iteration 0, from the design policies) predicts the achieved worst-case
+    gain: when kappa_hat < 0 the held-out worst-decile gain at SSEO's final design is <= 0.01,
+    when kappa_hat > 0 it is > 0. The Spearman correlation between kappa_hat and the achieved
+    held-out worst-decile gain is positive with a CI above 0.
+  toy: {d: 5, r: 2}
+  conflict: [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]
+  n: 16
+  sseo: {max_iterations: 6, budget_episodes: 1000000000}
+  random_search_budget: matched to the SSEO run's episodes_used

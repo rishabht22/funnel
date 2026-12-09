@@ -1,0 +1,12 @@
+# Evaluation harness defaults (T-004). See the Proposed decision on success and action modes.
+settings:
+  success_mode: once        # success at any step of a full-length episode ("at_end" is reported too)
+  action_mode: mean         # deterministic mean actions for Gaussian policies (PPO/SAC);
+                            # stochastic policies (Diffusion Policy) use seeded sampled actions
+  episodes: 256             # per (policy, design) during optimization, paired seeds
+  final_episodes: 1000      # fresh seeds at final evaluation
+  batch_size: 4096          # episodes per backend call (ManiSkill: keep the layout fixed)
+statistics:
+  ci_level: 0.95            # Wilson per (policy, design); paired bootstrap over policies
+  n_boot: 10000
+  negative_transfer_pp: 5

@@ -1,0 +1,23 @@
+# SSEO (PLAN §9). Units: episodes for budgets, design units for steps, success-rate units for tau.
+sseo:
+  budget_episodes: 200000   # rollout budget R (every simulated episode counts)
+  n_directions: 6           # K random unit directions per finite-difference round
+  fd_step: 0.1              # h
+  fd_episodes: 256          # mean finite-difference episodes per policy and design point
+  min_fd_episodes: 64       # floor for adaptive allocation
+  energy: 0.9               # r = smallest rank explaining this share of ||G||_F^2
+  max_rank: null
+  temperature: 0.05         # softmin temperature
+  trust_radius: 0.4         # largest step
+  step_fractions: [1.0, 0.5, 0.25]
+  eval_episodes: 256        # paired episodes per policy for each step test
+  confidence: 0.95          # one-sided, Bonferroni over policies and candidate steps
+  worst_fraction: 0.1       # worst decile
+  max_iterations: 50
+  seed: 0
+  # ablations (PLAN §9; run by T-041)
+  use_subspace: true        # false: full-space direction
+  objective: softmin        # mean: maximize the average gain
+  paired: true              # false: independent seeds per design
+  confidence_gate: true     # false: accept on the point estimate
+  allocation: adaptive      # uniform: fd_episodes for every policy

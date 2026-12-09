@@ -7,7 +7,7 @@ name = "funnel"
 version = "0.0.0"
 description = "Transferable environment design for populations of frozen robot policies"
 requires-python = ">=3.10"
-dependencies = ["PyYAML>=6"]
+dependencies = ["PyYAML>=6", "numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.9"]
