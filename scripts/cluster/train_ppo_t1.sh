@@ -20,14 +20,15 @@ fi
 
 backend=${FUNNEL_BACKEND:-cpu}
 device=cpu
+extra=()
 if [[ $backend == gpu ]]; then
     : "${CUDA_VISIBLE_DEVICES:?Select an available GPU before launching}"
     device=cuda
+    extra+=(--num-envs "${FUNNEL_NUM_ENVS:-256}")
 else
     export CUDA_VISIBLE_DEVICES=''
 fi
 
-extra=()
 if [[ $FUNNEL_SIM == robosuite ]]; then
     : "${FUNNEL_TASK_FACTORY:?Set FUNNEL_TASK_FACTORY to the selected single-arm task factory}"
     extra+=(--task-factory "$FUNNEL_TASK_FACTORY")
