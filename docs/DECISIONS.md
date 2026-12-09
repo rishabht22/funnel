@@ -198,3 +198,12 @@ Every decision Rishabh makes goes here, **immediately**, no matter which tool he
 - Decision: Commit verified milestones of T-001 and T-003 on the current branch. Push these commits once, at the end of the work or before the active usage limit ends the session.
 - Consequences: This exception applies to the current spike and training groundwork. Keep unrelated changes out of milestone commits. The remaining git rules in D-006 still apply.
 - Affects: T-001, T-003, D-006
+
+### D-021 — Commit and push the remaining orientation log
+- Date: 2026-12-09
+- Status: Accepted
+- Decided by: Rishabh (via Codex)
+- Context: Rishabh requested a commit and push after the simulator spike reached `origin/main`. The earlier orientation log was still local.
+- Decision: Commit the orientation log and this authorization, then push the documentation commit to `origin/main`.
+- Consequences: D-006 governs other git writes.
+- Affects: `docs/log/2026-12-09-cx-repo-orientation.md`, D-006
